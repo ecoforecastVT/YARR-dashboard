@@ -49,6 +49,11 @@ jobs:
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.MW_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.MW_ACCESS_SECRET }}
+          # OSN keys: flare_dynamical_met() writes fallback met to gefs-v12-dyn on OSN
+          OSN_KEY: ${{ secrets.OSN_KEY }}
+          OSN_SECRET: ${{ secrets.OSN_SECRET }}
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
           GITHUB_PAT: ${{ secrets.GIT_TOKEN }}
         run:  Rscript $GITHUB_WORKSPACE/forecast-code/workflows/glm_aed_flare_automation_test/forecast_workflow_aed.R
 
