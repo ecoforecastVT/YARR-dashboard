@@ -44,6 +44,11 @@ jobs:
           install.packages('fable')
           install.packages('tsibble')
 
+      # flare_dynamical_met() builds a Python venv; the container's Python
+      # lacks ensurepip without this package
+      - name: install python venv
+        run: apt-get update && apt-get install -y python3-venv
+
 # Point to the right path, run the right Rscript command
       - name: Run automatic prediction file
         env:
